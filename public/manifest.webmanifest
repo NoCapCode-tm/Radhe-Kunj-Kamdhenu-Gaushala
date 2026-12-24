@@ -1,0 +1,12 @@
+{
+  "name": "Radhe Kunj Kamdhenu Gaushala",
+  "short_name": "Radhe Kunj",
+  "description": "Radhe Kunj Kamdhenu Gaushala — Supporting cow rescue, sanctuary shelter, medical treatment, and animal welfare in Nathdwara, Rajsamand District, Rajasthan, India.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "en",
+  "categories": ["nonprofit", "animal-welfare", "charity"]
+}

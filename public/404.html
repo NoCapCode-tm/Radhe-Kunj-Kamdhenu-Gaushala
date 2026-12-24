@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>404 — Page Not Found | Radhe Kunj Kamdhenu Gaushala</title>
+    <meta
+      name="description"
+      content="The requested Radhe Kunj Kamdhenu Gaushala page could not be found. Return to our sanctuary home, Seva Programs, Transparency records, or Emergency Contact."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://radhekunjkamdhenugaushala.nocapcode.cloud/" />
+    <script>
+      (function () {
+        var knownRoutes = [
+          '/',
+          '/about',
+          '/programs',
+          '/gallery',
+          '/transparency',
+          '/donate',
+          '/contact',
+          '/privacy',
+          '/terms',
+          '/refund'
+        ];
+        var rawPath = window.location.pathname.replace(/\/+$/, '') || '/';
+        var cleanPath = rawPath.replace(/\.html$/i, '') || '/';
+        if (cleanPath === '/index') cleanPath = '/';
+        if (knownRoutes.indexOf(cleanPath) !== -1) {
+          try {
+            window.sessionStorage.setItem(
+              'rk_spa_redirect',
+              cleanPath + window.location.search + window.location.hash
+            );
+          } catch (e) {}
+          window.location.replace('/');
+        }
+      })();
+    </script>
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        background: #f6f6f7;
+        color: #141416;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 24px;
+      }
+      .shell {
+        max-width: 720px;
+        width: 100%;
+        border: 1px solid rgba(20, 20, 22, 0.14);
+        padding: clamp(32px, 6vw, 64px);
+        background: #ffffff;
+      }
+      .kicker {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #5e6065;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(38px, 6.5vw, 72px);
+        font-weight: 500;
+        line-height: 0.96;
+        letter-spacing: -0.02em;
+        margin-bottom: 20px;
+      }
+      p {
+        color: #5e6065;
+        font-size: 15px;
+        line-height: 1.65;
+        margin-bottom: 32px;
+        max-width: 52ch;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        padding: 13px 22px;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+      .primary { background: #141416; color: #ffffff; }
+      .secondary { border: 1px solid rgba(20, 20, 22, 0.22); color: #141416; }
+      a:hover { opacity: 0.84; transform: translateY(-1px); }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <p class="kicker">RADHE KUNJ KAMDHENU GAUSHALA · 404</p>
+      <h1>Path not found in the sanctuary.</h1>
+      <p>
+        The requested link could not be located. Return to our homepage, explore our cow rescue and shelter
+        programs, inspect our Section 8 trust transparency filings, or reach our 24/7 emergency helpline.
+      </p>
+      <div class="actions">
+        <a class="primary" href="/">Return Home</a>
+        <a class="secondary" href="/programs">Our Seva Programs</a>
+        <a class="secondary" href="/transparency">Trust Information</a>
+        <a class="secondary" href="/contact">24/7 Emergency Contact</a>
+      </div>
+    </main>
+  </body>
+</html>

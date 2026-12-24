@@ -1,0 +1,622 @@
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.kicker {
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  color: var(--color-muted);
+  letter-spacing: 0.04em;
+}
+
+.sectionTitle {
+  font-family: var(--font-sans);
+  font-size: var(--text-h2);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+.sectionSubcopy {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  color: var(--color-muted);
+  max-width: 52ch;
+}
+
+.cardTitle {
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 0.96vw, 18px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+.cardDesc {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+/* ==========================================================================
+   1. HERO SECTION
+   ========================================================================== */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(580px, 92svh, 1220px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--color-sky-backdrop);
+  overflow: hidden;
+  padding-top: var(--nav-height);
+}
+
+.heroMediaWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heroMedia {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border-radius: 0;
+}
+
+.heroBgImg {
+  will-change: transform;
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(16, 22, 32, 0.34) 0%, rgba(16, 22, 32, 0.04) 36%, rgba(16, 14, 10, 0.56) 100%);
+  pointer-events: none;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  padding-bottom: clamp(20px, 2.5vw, 48px);
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.heroWordmarkArea {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: clamp(24px, 4vw, 72px);
+  padding-bottom: clamp(48px, 9vw, 150px);
+}
+
+.heroWordmark {
+  font-family: var(--font-serif);
+  font-size: var(--text-hero-wordmark);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 4px 36px rgba(15, 20, 30, 0.22);
+  user-select: none;
+  max-width: 100%;
+  will-change: transform, opacity;
+}
+
+.heroBottomBar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.heroCaption {
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1.25vw, 24px);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.95);
+  letter-spacing: -0.01em;
+}
+
+.heroGeoTag {
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.84);
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+
+/* ==========================================================================
+   2. INTRODUCTION & OUR SEVA
+   ========================================================================== */
+.introSection {
+  background-color: var(--color-white);
+  padding-top: clamp(56px, 6.2vw, 128px);
+  padding-bottom: clamp(56px, 6.2vw, 128px);
+}
+
+.introHeader,
+.sevaHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(10px, 1vw, 18px);
+}
+
+.introHeader {
+  margin-bottom: clamp(44px, 5vw, 92px);
+}
+
+.introStatement {
+  font-family: var(--font-sans);
+  font-size: clamp(22px, 2.25vw, 44px);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  max-width: 30ch;
+}
+
+.introSubcopy {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  color: var(--color-muted);
+  max-width: 54ch;
+}
+
+.sevaHeader {
+  margin-bottom: clamp(28px, 3vw, 56px);
+}
+
+.sevaGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 1.8vw, 32px);
+}
+
+.sevaCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sevaImageWrap {
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+}
+
+.sevaMedia {
+  width: 100%;
+  transition: transform var(--transition-smooth);
+}
+
+.sevaCard:hover .sevaMedia {
+  transform: scale(1.03);
+}
+
+.sevaCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* ==========================================================================
+   3. IMPACT & SANCTUARY FAMILY ETHOS
+   ========================================================================== */
+.impactSection {
+  background-color: var(--color-stone);
+  padding-block: clamp(56px, 6.2vw, 128px);
+}
+
+.impactGrid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(32px, 5vw, 92px);
+  align-items: center;
+}
+
+.impactLeft {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3.2vw, 56px);
+}
+
+.impactQuote {
+  font-family: var(--font-sans);
+  font-size: clamp(22px, 2.15vw, 42px);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  max-width: 24ch;
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2vw, 36px);
+}
+
+.statBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statValue {
+  font-family: var(--font-sans);
+  font-size: var(--text-stat);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+.statLabel {
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  color: var(--color-muted);
+}
+
+.impactRight {
+  width: 100%;
+}
+
+.impactMedia {
+  width: 100%;
+}
+
+/* ==========================================================================
+   4. OUR JOURNEY OF COMPASSION
+   ========================================================================== */
+.journeySection {
+  background-color: var(--color-white);
+  padding-top: clamp(56px, 6.2vw, 128px);
+  padding-bottom: clamp(48px, 5.2vw, 108px);
+}
+
+.journeyHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  margin-bottom: clamp(32px, 3.8vw, 64px);
+}
+
+.journeySplit {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: clamp(28px, 4.5vw, 84px);
+  align-items: center;
+}
+
+.journeyMediaCol {
+  width: 100%;
+}
+
+.journeyMedia {
+  width: 100%;
+}
+
+.journeyCopyCol {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.8vw, 28px);
+  max-width: 48ch;
+}
+
+.journeyPara {
+  font-family: var(--font-sans);
+  font-size: clamp(13.5px, 0.96vw, 18px);
+  line-height: 1.65;
+  color: var(--color-ink-soft);
+}
+
+.inlineLink {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--color-ink);
+  transition: opacity var(--transition-fast);
+}
+
+.inlineLink:hover {
+  opacity: 0.72;
+}
+
+.timelineRule {
+  height: 1px;
+  width: 100%;
+  background-color: var(--color-border);
+  margin-top: clamp(40px, 4.5vw, 80px);
+  margin-bottom: clamp(24px, 2.5vw, 44px);
+}
+
+.timelineGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(20px, 2.5vw, 48px);
+}
+
+.timelineItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.timelineMarker {
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.timelineTitle {
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 0.92vw, 17px);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.timelineDesc {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+/* ==========================================================================
+   5. CURRENT SEVA CAMPAIGNS
+   ========================================================================== */
+.campaignsSection {
+  background-color: var(--color-white);
+  padding-top: clamp(40px, 4.2vw, 84px);
+  padding-bottom: clamp(56px, 6.2vw, 128px);
+}
+
+.campaignsHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  margin-bottom: clamp(28px, 3vw, 52px);
+}
+
+.campaignsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(18px, 2vw, 36px);
+}
+
+.campaignCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.campaignImageWrap {
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+}
+
+.campaignMedia {
+  width: 100%;
+  transition: transform var(--transition-smooth);
+}
+
+.campaignCard:hover .campaignMedia {
+  transform: scale(1.03);
+}
+
+.campaignBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ==========================================================================
+   6. VISIT THE GAUSHALA
+   ========================================================================== */
+.visitSection {
+  background-color: var(--color-white);
+  padding-bottom: clamp(56px, 6.2vw, 128px);
+}
+
+.visitRule {
+  height: 1px;
+  width: 100%;
+  background-color: var(--color-border);
+  margin-bottom: clamp(40px, 4.5vw, 84px);
+}
+
+.visitGrid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(32px, 5vw, 96px);
+  align-items: start;
+}
+
+.visitLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(14px, 1.4vw, 24px);
+}
+
+.visitTitle {
+  font-family: var(--font-sans);
+  font-size: clamp(28px, 2.9vw, 56px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+.visitCopy {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: 1.65;
+  color: var(--color-muted);
+  max-width: 44ch;
+}
+
+.visitActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.visitBtn,
+.visitSecondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 0.8vw, 15px) clamp(18px, 1.5vw, 28px);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  border-radius: var(--radius-xs);
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.visitBtn {
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border-strong);
+}
+
+.visitBtn:hover {
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  transform: translateY(-1px);
+}
+
+.visitSecondaryBtn {
+  background-color: var(--color-stone);
+  color: var(--color-ink);
+  border: 1px solid transparent;
+}
+
+.visitSecondaryBtn:hover {
+  background-color: var(--color-stone-deep);
+  transform: translateY(-1px);
+}
+
+.visitRight {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border);
+}
+
+.infoRow {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.42fr) 1fr;
+  gap: 16px;
+  padding-block: clamp(16px, 1.6vw, 26px);
+  border-bottom: 1px solid var(--color-border);
+  align-items: start;
+}
+
+.infoLabel {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.infoValue {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+.infoLink {
+  width: fit-content;
+  transition: opacity var(--transition-fast);
+}
+
+.infoLink:hover {
+  opacity: 0.65;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .sevaGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .impactGrid,
+  .journeySplit,
+  .visitGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .timelineGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .campaignsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .hero {
+    min-height: 92svh;
+  }
+
+  .heroBottomBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .heroGeoTag {
+    text-align: left;
+  }
+
+  .sevaGrid,
+  .timelineGrid,
+  .campaignsGrid,
+  .statsRow {
+    grid-template-columns: 1fr;
+  }
+
+  .infoRow {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}

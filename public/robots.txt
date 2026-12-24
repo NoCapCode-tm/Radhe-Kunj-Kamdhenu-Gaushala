@@ -1,0 +1,35 @@
+# Radhe Kunj Kamdhenu Gaushala Robots Directive — SEO + AEO + GEO Optimized
+User-agent: *
+Allow: /
+
+# Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Answer & Generative Engines (GEO / AEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://radhekunjkamdhenugaushala.nocapcode.cloud/sitemap.xml
+Host: https://radhekunjkamdhenugaushala.nocapcode.cloud
