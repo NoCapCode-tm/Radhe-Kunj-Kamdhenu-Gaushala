@@ -4,23 +4,30 @@
 
 ## Legal & Trust Identity
 
-- **Organization Name**: Radhe Kunj Kamdhenu Gaushala
-- **Entity Type**: Not-for-Profit Private Limited Company (Section 8 of the Companies Act, 2013)
-- **CIN**: U85500RJ2024NPL096593
-- **Date of Incorporation**: 10 August 2024
-- **Registered Office**: Nathdwara, Rajsamand District, Rajasthan, India
-- **Board of Directors**: Praveen Singh Chouhan (Director), Yashpal Singh Chouhan (Director)
-- **24/7 Emergency Helpline**: +91 8279211383
-- **Email**: kamdhenugaushala09@gmail.com
-- **Official Domain**: https://radhekunjkamdhenugaushala.nocapcode.cloud
+- Organization Name: Radhe Kunj Kamdhenu Gaushala (Radhe Kunj Kamdhenu Gaushala & Cow Welfare Trust)
+- Entity Type: Not-for-Profit Private Limited Company under Section 8 of the Companies Act, 2013
+- CIN: U85500RJ2024NPL096593
+- Date of Incorporation: 10 August 2024
+- Registered Office: Nathdwara, Rajsamand District, Rajasthan, India
+- Board of Directors: Praveen Singh Chouhan (Director), Yashpal Singh Chouhan (Director)
+- 24/7 Emergency Helpline: +91 8279211383
+- Email: kamdhenugaushala09@gmail.com
+- Official Domain: https://radhekunjkamdhenugaushala.nocapcode.cloud
 
-## Core Pages
+## Core Pages & Markdown Mirrors
 
-- [Home](https://radhekunjkamdhenugaushala.nocapcode.cloud/): Sanctuary mission, daily welfare programs, impact statistics, journey of compassion, current seva campaigns, and visit details.
-- [About Us](https://radhekunjkamdhenugaushala.nocapcode.cloud/about): Founding story, Rajasthan operations, Board of Directors, and Section 8 objectives.
-- [Our Work & Programs](https://radhekunjkamdhenugaushala.nocapcode.cloud/programs): Cow Rescue, Cow Shelter, Medical Treatment, Cow Adoption, and 24/7 Emergency Response.
-- [Gallery](https://radhekunjkamdhenugaushala.nocapcode.cloud/gallery): Sanctuary life, rescued cows, veterinary seva, and community moments.
-- [Transparency & Legal Documentation](https://radhekunjkamdhenugaushala.nocapcode.cloud/transparency): MCA registration verification, ROC annual filings, 80G & CSR status, and 100% animal care allocation commitment.
-- [Donate / Seva Campaigns](https://radhekunjkamdhenugaushala.nocapcode.cloud/donate): Sponsor daily feed, fund veterinary treatments, adopt a cow, or support emergency rescue.
-- [Contact & Visit](https://radhekunjkamdhenugaushala.nocapcode.cloud/contact): 24/7 rescue dispatch, Nathdwara sanctuary visits, volunteer requests, and compliance document requests.
-- [Extended Knowledge](https://radhekunjkamdhenugaushala.nocapcode.cloud/llms-full.txt)
+- [Home](https://radhekunjkamdhenugaushala.nocapcode.cloud/index.md): Sanctuary mission, daily welfare programs, impact statistics (450+ cows sheltered, 1,200 daily meals, 2,800+ treatments), journey of compassion, current seva campaigns, and visit hours.
+- [About Us](https://radhekunjkamdhenugaushala.nocapcode.cloud/about.md): Founding philosophy, Rajasthan sanctuary stewardship, Board of Directors, and Section 8 statutory objectives.
+- [Our Work & Programs](https://radhekunjkamdhenugaushala.nocapcode.cloud/programs.md): Detailed guides for Cow Rescue, Cow Shelter, Medical Treatment, Cow Adoption, and 24/7 Emergency Response.
+- [Transparency & Legal Documentation](https://radhekunjkamdhenugaushala.nocapcode.cloud/transparency.md): MCA verification (CIN U85500RJ2024NPL096593), Active MCA status, ROC Annual Filings, 80G & CSR status, and 100% donation commitment.
+- [Donate & Seva Campaigns](https://radhekunjkamdhenugaushala.nocapcode.cloud/donate.md): Sponsor Daily Feed, Provide Medical Care, Adopt a Cow, and ₹500+ detailed receipt policy.
+- [Contact & Sanctuary Visits](https://radhekunjkamdhenugaushala.nocapcode.cloud/contact.md): 24/7 rescue dispatch (+91 8279211383), Nathdwara visiting hours (7:00-11:00 AM and 4:00-6:30 PM), and document requests.
+
+## Optional
+
+- [Gallery](https://radhekunjkamdhenugaushala.nocapcode.cloud/gallery.md): Photographic chronicle of sanctuary life, calf care, and medical rounds.
+- [Extended Organizational Profile](https://radhekunjkamdhenugaushala.nocapcode.cloud/llms-full.txt): Complete governance, program, and policy dossier.
+- [Privacy Policy](https://radhekunjkamdhenugaushala.nocapcode.cloud/privacy.md): Donor and visitor privacy safeguards.
+- [Terms of Service](https://radhekunjkamdhenugaushala.nocapcode.cloud/terms.md): Sanctuary visit conduct and organizational terms.
+- [Refund Policy](https://radhekunjkamdhenugaushala.nocapcode.cloud/refund.md): Contribution receipt and erroneous transfer resolution policy.
+- [Agent Resource Catalog](https://radhekunjkamdhenugaushala.nocapcode.cloud/.well-known/ai-catalog.json): ARD 1.0 JSON index for automated agents.

@@ -123,7 +123,11 @@ export function ContactPage() {
             </div>
 
             <div className={styles.formCard} data-gsap="reveal">
-              <form className={styles.formStack} onSubmit={handleSubmit}>
+              <form
+                className={styles.formStack}
+                onSubmit={handleSubmit}
+                aria-label="Send Sanctuary Visit or Document Request Inquiry"
+              >
                 <h3 className={styles.cardTitle}>Send a Sanctuary Message</h3>
                 <p className={styles.cardText}>
                   Plan a visit, volunteer for daily fodder seva, or request incorporation records.
@@ -205,7 +209,7 @@ export function ContactPage() {
                 </div>
 
                 {statusMessage ? (
-                  <p className={styles.statusNotice} role="status">
+                  <p className={styles.statusNotice} role="status" aria-live="polite">
                     {statusMessage}
                   </p>
                 ) : null}

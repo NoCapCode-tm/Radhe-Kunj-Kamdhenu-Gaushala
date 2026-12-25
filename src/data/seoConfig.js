@@ -12,6 +12,8 @@ export const SITE_CONFIG = {
   domain: 'https://radhekunjkamdhenugaushala.nocapcode.cloud',
   cname: 'radhekunjkamdhenugaushala.nocapcode.cloud',
   defaultOgImage: `https://radhekunjkamdhenugaushala.nocapcode.cloud${resolvedOgAsset}`,
+  hasLiveOgImage: Boolean(IMAGE_MANIFEST['og-share'] || IMAGE_MANIFEST['hero-gauseva']),
+  lastUpdated: '2026-12-25',
   locale: 'en_IN',
   language: 'en',
   cin: 'U85500RJ2024NPL096593',

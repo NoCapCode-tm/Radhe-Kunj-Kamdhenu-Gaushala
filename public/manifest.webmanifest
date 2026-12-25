@@ -8,5 +8,13 @@
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "lang": "en",
-  "categories": ["nonprofit", "animal-welfare", "charity"]
+  "categories": ["nonprofit", "animal-welfare", "charity"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }

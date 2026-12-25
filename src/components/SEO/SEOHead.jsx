@@ -9,8 +9,15 @@ function buildAbsoluteUrl(path = '/') {
   return `${SITE_CONFIG.domain}${normalized.replace(/\/+$/, '')}`;
 }
 
+function buildMarkdownUrl(path = '/') {
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  const clean = normalized.replace(/\/+$/, '');
+  if (!clean || clean === '/') return `${SITE_CONFIG.domain}/index.md`;
+  return `${SITE_CONFIG.domain}${clean}.md`;
+}
+
 /**
- * Unified SEO + AEO + GEO + Schema + Breadcrumb + Script injector
+ * Unified SEO + AEO + GEO + AXO + AIO + Schema + Breadcrumb + Script injector
  * built on react-helmet-async for SSR + client hydration sync.
  */
 export function SEOHead({
@@ -29,6 +36,7 @@ export function SEOHead({
   scripts = [],
 }) {
   const canonicalUrl = buildAbsoluteUrl(path);
+  const markdownUrl = buildMarkdownUrl(path);
   const fullTitle = title || `${SITE_CONFIG.brandName} — ${SITE_CONFIG.tagline}`;
   const robotsContent = noindex
     ? 'noindex, follow'
@@ -41,8 +49,24 @@ export function SEOHead({
     legalName: SITE_CONFIG.brandName,
     alternateName: ['Radhe Kunj', 'Radhe Kunj Kamdhenu Gaushala & Cow Welfare Trust'],
     url: `${SITE_CONFIG.domain}/`,
+    ...(SITE_CONFIG.hasLiveOgImage ? { image: SITE_CONFIG.defaultOgImage } : {}),
     slogan: SITE_CONFIG.tagline,
     foundingDate: SITE_CONFIG.incorporationDate,
+    foundingLocation: {
+      '@type': 'Place',
+      name: SITE_CONFIG.addressLine,
+    },
+    areaServed: {
+      '@type': 'AdministrativeArea',
+      name: 'Rajsamand District, Rajasthan, India',
+    },
+    knowsAbout: [
+      'Cow Rescue & Rehabilitation',
+      'Gaushala Sanctuary Operations',
+      'Daily Cattle Fodder Seva',
+      'Veterinary Medical Treatment for Cattle',
+      'Section 8 Not-for-Profit Governance in India',
+    ],
     nonprofitStatus: 'Section 8 Not-for-Profit Private Limited Company (India)',
     identifier: {
       '@type': 'PropertyValue',
@@ -83,6 +107,7 @@ export function SEOHead({
     '@id': `${SITE_CONFIG.domain}/#sanctuary`,
     name: SITE_CONFIG.brandName,
     url: `${SITE_CONFIG.domain}/`,
+    ...(SITE_CONFIG.hasLiveOgImage ? { image: SITE_CONFIG.defaultOgImage } : {}),
     telephone: SITE_CONFIG.phoneDisplay,
     email: SITE_CONFIG.email,
     address: {
@@ -128,6 +153,8 @@ export function SEOHead({
     url: canonicalUrl,
     name: fullTitle,
     description,
+    datePublished: SITE_CONFIG.incorporationDate,
+    dateModified: SITE_CONFIG.lastUpdated,
     isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
     about: { '@id': `${SITE_CONFIG.domain}/#organization` },
     inLanguage: 'en',
@@ -198,7 +225,21 @@ export function SEOHead({
       {!noindex ? <link rel="alternate" hrefLang="en" href={canonicalUrl} /> : null}
       {!noindex ? <link rel="alternate" hrefLang="x-default" href={canonicalUrl} /> : null}
 
-      {/* GEO / AI Agent Context Discovery */}
+      {/* AXO / AIO / GEO Machine-Readable Markdown & Catalog Discovery */}
+      {!noindex ? (
+        <link
+          rel="alternate"
+          type="text/markdown"
+          title={`${fullTitle} (Markdown)`}
+          href={markdownUrl}
+        />
+      ) : null}
+      <link
+        rel="ai-catalog"
+        type="application/json"
+        title="Radhe Kunj Kamdhenu Gaushala Agentic Resource Catalog"
+        href={`${SITE_CONFIG.domain}/.well-known/ai-catalog.json`}
+      />
       <link
         rel="alternate"
         type="text/plain"

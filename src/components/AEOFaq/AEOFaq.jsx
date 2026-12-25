@@ -1,10 +1,31 @@
 import { useState } from 'react';
 import styles from './AEOFaq.module.css';
 
-export function AEOFaq({ faqs = [], heading = 'Frequently Asked Questions', kicker = 'Answers & Governance' }) {
-  const [openIndex, setOpenIndex] = useState(0);
+/**
+ * Visible Q&A block paired with FAQPage JSON-LD in SEOHead.
+ * All answers default open in initial SSR HTML so search engines, screen readers,
+ * and AI answer agents index every answer without display:none occlusion.
+ */
+export function AEOFaq({
+  faqs = [],
+  heading = 'Frequently Asked Questions',
+  kicker = 'Answers & Governance',
+}) {
+  const [collapsedIndices, setCollapsedIndices] = useState(() => new Set());
 
   if (!faqs || faqs.length === 0) return null;
+
+  function toggleItem(idx) {
+    setCollapsedIndices((prev) => {
+      const next = new Set(prev);
+      if (next.has(idx)) {
+        next.delete(idx);
+      } else {
+        next.add(idx);
+      }
+      return next;
+    });
+  }
 
   return (
     <section className={styles.section} aria-labelledby="faq-heading">
@@ -18,7 +39,7 @@ export function AEOFaq({ faqs = [], heading = 'Frequently Asked Questions', kick
 
         <div className={styles.list} data-gsap="stagger-group">
           {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
+            const isOpen = !collapsedIndices.has(idx);
             const panelId = `faq-panel-${idx}`;
             return (
               <div key={faq.question} className={styles.item} data-gsap="stagger-item">
@@ -27,7 +48,7 @@ export function AEOFaq({ faqs = [], heading = 'Frequently Asked Questions', kick
                   className={styles.trigger}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  onClick={() => setOpenIndex(isOpen ? -1 : idx)}
+                  onClick={() => toggleItem(idx)}
                 >
                   <span className={styles.question}>{faq.question}</span>
                   <span className={styles.plus} aria-hidden="true">
@@ -36,6 +57,7 @@ export function AEOFaq({ faqs = [], heading = 'Frequently Asked Questions', kick
                 </button>
                 <div
                   id={panelId}
+                  hidden={!isOpen}
                   className={`${styles.answerWrap} ${isOpen ? styles.answerOpen : ''}`}
                 >
                   <p className={styles.answer} data-aeo-answer>

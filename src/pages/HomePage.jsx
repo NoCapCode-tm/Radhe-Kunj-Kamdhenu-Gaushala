@@ -8,6 +8,7 @@ import {
 } from '../data/siteContent.js';
 import { SEOHead } from '../components/SEO/SEOHead.jsx';
 import { SanctuaryMedia } from '../components/SanctuaryMedia/SanctuaryMedia.jsx';
+import { AEOFaq } from '../components/AEOFaq/AEOFaq.jsx';
 import styles from './HomePage.module.css';
 
 export function HomePage() {
@@ -62,6 +63,11 @@ export function HomePage() {
           <div className={styles.heroWordmarkArea} data-gsap="hero-title-wrap">
             <h1 className={styles.heroWordmark} data-gsap="hero-title">
               GAUSEVA
+              <span className="sr-only">
+                {' '}
+                — Radhe Kunj Kamdhenu Gaushala: Cow Rescue, Daily Fodder, Medical Care &amp;
+                Lifelong Shelter in Nathdwara, Rajasthan
+              </span>
             </h1>
           </div>
 
@@ -326,6 +332,9 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 7. AEO DIRECT ANSWERS / FREQUENTLY ASKED QUESTIONS */}
+      <AEOFaq faqs={seo.faqs} heading="Frequently Asked Questions" kicker="AEO · Quick Answers" />
     </>
   );
 }

@@ -31,6 +31,64 @@ function ensureDirectory(filePath) {
   }
 }
 
+function decodeEntities(str) {
+  return str
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&bull;/g, '·')
+    .replace(/&mdash;/g, '—')
+    .replace(/&ndash;/g, '–')
+    .replace(/&rsquo;/g, '’')
+    .replace(/&copy;/g, '©')
+    .replace(/&nbsp;/g, ' ');
+}
+
+/**
+ * Generates clean, content-equivalent Markdown twins (`*.md`) from SSR `<main>`
+ * markup so AI agents and readers discover identical canonical content via
+ * `<link rel="alternate" type="text/markdown">` and `/.well-known/ai-catalog.json`.
+ */
+function buildMarkdownFromRenderedHtml(route, html, helmet) {
+  const rawTitle = decodeEntities(
+    (helmet?.title?.toString?.() || '').replace(/<[^>]+>/g, '').trim()
+  );
+  const canonicalUrl = route === '/' ? `${DOMAIN}/` : `${DOMAIN}${route}`;
+  const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+  const mainBody = (mainMatch ? mainMatch[1] : html).replace(/<!--[\s\S]*?-->/g, '');
+
+  const formatted = mainBody
+    .replace(/<svg[\s\S]*?<\/svg>/gi, '')
+    .replace(/<span[^>]*class="[^"]*plus[^"]*"[^>]*>[\s\S]*?<\/span>/gi, '')
+    .replace(/<div[^>]*class="[^"]*placeholderBadge[^"]*"[^>]*>[\s\S]*?<\/div>/gi, '')
+    .replace(/<button[^>]*>([\s\S]*?)<\/button>/gi, (_, inner) => {
+      const clean = inner.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      return clean ? `\n### ${clean}\n\n` : '';
+    })
+    .replace(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href, label) => {
+      const cleanLabel = label.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      return cleanLabel ? `[${cleanLabel}](${href}) ` : '';
+    })
+    .replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, '\n# $1\n\n')
+    .replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, '\n## $1\n\n')
+    .replace(/<h3[^>]*>([\s\S]*?)<\/h3>/gi, '\n### $1\n\n')
+    .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, '- $1\n')
+    .replace(/<p[^>]*>([\s\S]*?)<\/p>/gi, '$1\n\n')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(section|article|div|nav|ol|ul)>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n[ \t]+/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  const cleanText = decodeEntities(formatted);
+
+  return `<!-- Canonical HTML: ${canonicalUrl} -->\n\n${rawTitle ? `> ${rawTitle}\n\n` : ''}${cleanText}\n`;
+}
+
 async function runPrerenderSync() {
   const templatePath = resolve(DIST_DIR, 'index.html');
   if (!existsSync(templatePath)) {
@@ -69,16 +127,23 @@ async function runPrerenderSync() {
 
     if (route === '/') {
       writeFileSync(resolve(DIST_DIR, 'index.html'), finalHtml, 'utf-8');
+      writeFileSync(
+        resolve(DIST_DIR, 'index.md'),
+        buildMarkdownFromRenderedHtml(route, appHtml, helmet),
+        'utf-8'
+      );
     } else if (route === '/404') {
       writeFileSync(resolve(DIST_DIR, '404.html'), finalHtml, 'utf-8');
     } else {
       const cleanSlug = route.replace(/^\/+/, '');
       const htmlTarget = resolve(DIST_DIR, `${cleanSlug}.html`);
       const dirIndexTarget = resolve(DIST_DIR, cleanSlug, 'index.html');
+      const mdTarget = resolve(DIST_DIR, `${cleanSlug}.md`);
       ensureDirectory(htmlTarget);
       ensureDirectory(dirIndexTarget);
       writeFileSync(htmlTarget, finalHtml, 'utf-8');
       writeFileSync(dirIndexTarget, finalHtml, 'utf-8');
+      writeFileSync(mdTarget, buildMarkdownFromRenderedHtml(route, appHtml, helmet), 'utf-8');
     }
   }
 
@@ -123,7 +188,7 @@ ${sitemapRoutes
   }
 
   console.log(
-    `[sync:prerender] Prerendered & synced ${ROUTES.length} routes, 404.html, sitemap.xml, and CNAME in dist/`
+    `[sync:prerender] Prerendered & synced ${ROUTES.length} routes, Markdown twins (*.md), 404.html, sitemap.xml, and CNAME in dist/`
   );
 }
 

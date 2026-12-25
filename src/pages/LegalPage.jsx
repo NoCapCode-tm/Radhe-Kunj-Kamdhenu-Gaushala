@@ -102,6 +102,9 @@ export function LegalPage({ policyKey = 'privacy' }) {
           <p className={styles.pageLead} data-gsap="reveal" data-aeo-answer>
             {doc.lead}
           </p>
+          <p className={styles.cardText} data-gsap="reveal">
+            Last verified &amp; updated: {SITE_CONFIG.lastUpdated} &bull; CIN: {SITE_CONFIG.cin}
+          </p>
         </div>
       </section>
 

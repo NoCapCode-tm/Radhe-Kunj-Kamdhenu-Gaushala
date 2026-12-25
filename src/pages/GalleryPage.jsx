@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PAGE_SEO, SITE_CONFIG } from '../data/seoConfig.js';
 import { GALLERY_ITEMS } from '../data/siteContent.js';
@@ -21,6 +21,15 @@ export function GalleryPage() {
   const seo = PAGE_SEO.gallery;
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedItem, setSelectedItem] = useState(null);
+
+  useEffect(() => {
+    if (!selectedItem) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedItem(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedItem]);
 
   const visibleItems =
     activeCategory === 'All'

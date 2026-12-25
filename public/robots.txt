@@ -1,35 +1,69 @@
-# Radhe Kunj Kamdhenu Gaushala Robots Directive — SEO + AEO + GEO Optimized
+# Radhe Kunj Kamdhenu Gaushala Robots Directive — SEO + AEO + GEO + AXO Optimized
+# Policy note: RFC 9309 selects only the most specific matching group, so Content-Signal
+# is included inside every declared group.
+
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # Search Engines
 User-agent: Googlebot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Bingbot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
-# AI Answer & Generative Engines (GEO / AEO)
+User-agent: Applebot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+# AI Search, Grounding & User-Triggered Assistants (GEO / AEO / AXO)
 User-agent: OAI-SearchBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: ChatGPT-User
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
-User-agent: GPTBot
+User-agent: Claude-SearchBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
-User-agent: ClaudeBot
+User-agent: Claude-User
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: PerplexityBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+User-agent: Perplexity-User
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+User-agent: Google-CloudVertexBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+# AI Model Training & Dataset Crawlers
+User-agent: GPTBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+User-agent: ClaudeBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Google-Extended
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Applebot-Extended
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
+Agentmap: https://radhekunjkamdhenugaushala.nocapcode.cloud/.well-known/ai-catalog.json
 Sitemap: https://radhekunjkamdhenugaushala.nocapcode.cloud/sitemap.xml
-Host: https://radhekunjkamdhenugaushala.nocapcode.cloud

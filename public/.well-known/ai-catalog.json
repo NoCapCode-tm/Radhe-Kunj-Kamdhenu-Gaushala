@@ -1,0 +1,47 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:radhekunjkamdhenugaushala.nocapcode.cloud:llms-index",
+      "displayName": "Radhe Kunj Kamdhenu Gaushala Sanctuary Overview",
+      "type": "text/plain",
+      "url": "https://radhekunjkamdhenugaushala.nocapcode.cloud/llms.txt",
+      "representativeQueries": [
+        "What is Radhe Kunj Kamdhenu Gaushala?",
+        "Where is the Nathdwara cow sanctuary located?",
+        "What is the 24/7 emergency cow rescue phone number?"
+      ]
+    },
+    {
+      "identifier": "urn:air:radhekunjkamdhenugaushala.nocapcode.cloud:transparency-md",
+      "displayName": "Section 8 Legal & MCA Transparency Profile",
+      "type": "text/markdown",
+      "url": "https://radhekunjkamdhenugaushala.nocapcode.cloud/transparency.md",
+      "representativeQueries": [
+        "What is the CIN and incorporation date of Radhe Kunj Kamdhenu Gaushala?",
+        "Who are the Board of Directors?",
+        "What is the current 80G and CSR compliance status?"
+      ]
+    },
+    {
+      "identifier": "urn:air:radhekunjkamdhenugaushala.nocapcode.cloud:programs-md",
+      "displayName": "Cow Rescue, Shelter, Medical & Adoption Programs",
+      "type": "text/markdown",
+      "url": "https://radhekunjkamdhenugaushala.nocapcode.cloud/programs.md",
+      "representativeQueries": [
+        "How does cow rescue and veterinary treatment operate?",
+        "How can devotees sponsor daily fodder or adopt a cow?"
+      ]
+    },
+    {
+      "identifier": "urn:air:radhekunjkamdhenugaushala.nocapcode.cloud:donate-md",
+      "displayName": "Seva Sponsorship & Official Receipt Policy",
+      "type": "text/markdown",
+      "url": "https://radhekunjkamdhenugaushala.nocapcode.cloud/donate.md",
+      "representativeQueries": [
+        "How are donations used and when are ₹500+ receipts issued?",
+        "How can I coordinate a daily fodder or medical seva pledge?"
+      ]
+    }
+  ]
+}

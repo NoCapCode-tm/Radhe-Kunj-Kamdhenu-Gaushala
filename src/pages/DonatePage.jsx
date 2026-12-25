@@ -147,7 +147,11 @@ export function DonatePage() {
             </div>
 
             <div className={styles.formCard} data-gsap="reveal">
-              <form className={styles.formStack} onSubmit={handleSubmit}>
+              <form
+                className={styles.formStack}
+                onSubmit={handleSubmit}
+                aria-label="Coordinate Seva Donation Receipt Request"
+              >
                 <h3 className={styles.cardTitle}>Coordinate Your Seva Contribution</h3>
                 <p className={styles.cardText}>
                   To ensure authentic verification and immediate receipt issuance above ₹500, share
@@ -236,7 +240,7 @@ export function DonatePage() {
                 </button>
 
                 {submittedMessage ? (
-                  <p className={styles.statusNotice} role="status">
+                  <p className={styles.statusNotice} role="status" aria-live="polite">
                     {submittedMessage}
                   </p>
                 ) : null}
